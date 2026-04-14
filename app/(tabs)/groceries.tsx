@@ -116,6 +116,7 @@ export default function GroceriesScreen() {
     setNewItemName('');
     setNewItemComment('');
     setBestBeforeDate(new Date());
+    setAdding(false);
     setModalVisible(true);
   };
 
@@ -124,6 +125,7 @@ export default function GroceriesScreen() {
     setNewItemName(item.name);
     setNewItemComment(item.comment || '');
     setBestBeforeDate(new Date(item.best_before));
+    setAdding(false);
     setModalVisible(true);
   };
 
@@ -164,6 +166,7 @@ export default function GroceriesScreen() {
 
       if (error) {
         Alert.alert('Error', error.message);
+        setAdding(false);
       } else if (data) {
         setItems(prev =>
           prev
@@ -188,6 +191,7 @@ export default function GroceriesScreen() {
 
       if (error) {
         Alert.alert('Error', error.message);
+        setAdding(false);
       } else if (data) {
         setItems(prev =>
           [...prev, data].sort(
@@ -293,7 +297,7 @@ export default function GroceriesScreen() {
         style={styles.scanFab}
         onPress={() => router.push('/scanner')}
         activeOpacity={0.8}>
-        <MaterialIcons name="qr-code-scanner" size={28} color="#283618" />
+        <MaterialIcons name="qr-code-scanner" size={32} color="#fff" />
       </TouchableOpacity>
 
       <TouchableOpacity style={styles.fab} onPress={openAddModal} activeOpacity={0.8}>
@@ -556,7 +560,7 @@ const styles = StyleSheet.create({
   fab: {
     position: 'absolute',
     bottom: 24,
-    right: 90,
+    right: 104,
     width: 58,
     height: 58,
     backgroundColor: '#adc178',
@@ -573,10 +577,10 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 24,
     right: 24,
-    backgroundColor: '#adc178',
-    width: 58,
-    height: 58,
-    borderRadius: 29,
+    backgroundColor: '#283618',
+    width: 64,
+    height: 64,
+    borderRadius: 16,
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: '#a98467',
