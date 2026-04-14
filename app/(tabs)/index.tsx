@@ -1,98 +1,110 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { HelloWave } from "@/components/hello-wave";
+import { ThemedText } from "@/components/themed-text";
+import { ThemedView } from "@/components/themed-view";
+import { useAuth } from "@/contexts/AuthContext";
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import { Link } from "expo-router";
+import { Platform, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+  const { user } = useAuth();
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+  return (
+    <SafeAreaView style={styles.container}>
+      <View style={styles.appBar}>
+        <Text style={styles.appName}>eatme</Text>
+        <Link href="/settings" asChild>
+          <TouchableOpacity activeOpacity={0.8} style={styles.menuButton}>
+            <MaterialIcons name="menu" size={28} color="#283618" />
+          </TouchableOpacity>
+        </Link>
+      </View>
+
+      <View style={styles.content}>
+        <ThemedView style={styles.titleContainer}>
+          <ThemedText type="title" style={styles.welcomeText}>
+            Hallo, {user?.user_metadata?.full_name || "User"}!
+          </ThemedText>
+          <HelloWave />
+        </ThemedView>
+
+        <Link href="/(tabs)/groceries" asChild>
+          <TouchableOpacity activeOpacity={0.8} style={styles.cardContainer}>
+            <View style={styles.cardHeader}>
+              <MaterialIcons name="kitchen" size={24} color="#f0ead2" />
+              <ThemedText type="subtitle" style={styles.cardTitle}>
+                My Fridge
+              </ThemedText>
+            </View>
+            <ThemedText style={styles.cardText}>
+              View and manage all the groceries you currently have in your fridge.
+            </ThemedText>
+          </TouchableOpacity>
+        </Link>
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#f0ead2",
+  },
+  appBar: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingHorizontal: 24,
+    paddingTop: 16,
+    paddingBottom: 8,
+  },
+  appName: {
+    fontSize: 32,
+    fontWeight: "bold",
+    fontFamily: Platform.OS === "ios" ? "Georgia" : "serif",
+    color: "#283618",
+    letterSpacing: -1,
+  },
+  menuButton: {
+    padding: 8,
+    marginRight: -8,
+  },
+  content: {
+    paddingHorizontal: 24,
+    paddingTop: 24,
+  },
   titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    marginBottom: 32,
+    backgroundColor: "transparent",
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  welcomeText: {
+    fontSize: 26,
+    color: "#283618",
+    fontFamily: Platform.OS === "ios" ? "Georgia" : "serif",
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  cardContainer: {
+    backgroundColor: "#283618",
+    padding: 20,
+    borderRadius: 24,
+    gap: 8,
+    marginBottom: 16,
+  },
+  cardHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  cardTitle: {
+    color: "#f0ead2",
+    fontFamily: Platform.OS === "ios" ? "Georgia" : "serif",
+  },
+  cardText: {
+    color: "#dde5b6",
+    lineHeight: 22,
   },
 });
