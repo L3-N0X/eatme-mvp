@@ -1,9 +1,20 @@
-import React, { useState } from 'react';
-import { Alert, StyleSheet, View, TextInput, Text, ActivityIndicator, TouchableOpacity, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { supabase } from '@/utils/supabase';
-import { router, Stack, Link } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import { Link, router, Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import React, { useState } from 'react';
+import {
+  ActivityIndicator,
+  Alert,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 
 export default function LoginScreen() {
   const [email, setEmail] = useState('');
@@ -57,13 +68,14 @@ export default function LoginScreen() {
   }
 
   return (
-    <KeyboardAvoidingView 
+    <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      style={styles.container}
-    >
+      style={styles.container}>
       <Stack.Screen options={{ headerShown: false }} />
       <StatusBar style="dark" />
-      <ScrollView contentContainerStyle={styles.scrollContainer} keyboardShouldPersistTaps="handled">
+      <ScrollView
+        contentContainerStyle={styles.scrollContainer}
+        keyboardShouldPersistTaps="handled">
         <View style={styles.topBar}>
           <Text style={styles.appName}>eatme</Text>
         </View>
@@ -71,7 +83,9 @@ export default function LoginScreen() {
         <View style={styles.headerContainer}>
           <Text style={styles.titleText}>{otpSent ? 'Enter Code' : 'Welcome Back'}</Text>
           <Text style={styles.subtitleText}>
-            {otpSent ? 'Check your email for the 6-digit code.' : 'Sign in with your email to continue.'}
+            {otpSent
+              ? 'Check your email for the 6-digit code.'
+              : 'Sign in with your email to continue.'}
           </Text>
         </View>
 
@@ -80,7 +94,7 @@ export default function LoginScreen() {
             <Text style={styles.inputLabel}>Email Address</Text>
             <TextInput
               style={[styles.input, otpSent && styles.inputDisabled]}
-              onChangeText={(text) => setEmail(text)}
+              onChangeText={text => setEmail(text)}
               value={email}
               placeholder="name@example.com"
               placeholderTextColor="#a98467"
@@ -95,7 +109,7 @@ export default function LoginScreen() {
               <Text style={styles.inputLabel}>One-Time Password</Text>
               <TextInput
                 style={styles.input}
-                onChangeText={(text) => setCode(text)}
+                onChangeText={text => setCode(text)}
                 value={code}
                 placeholder="123456"
                 placeholderTextColor="#a98467"
@@ -104,16 +118,20 @@ export default function LoginScreen() {
               />
             </View>
           )}
-          
+
           {loading ? (
             <ActivityIndicator size="large" color="#adc178" style={styles.loader} />
           ) : (
-            <TouchableOpacity 
-              style={styles.primaryButton} 
+            <TouchableOpacity
+              style={styles.primaryButton}
               onPress={() => (otpSent ? verifyOTP() : sendOTP())}
-              activeOpacity={0.8}
-            >
-              <MaterialIcons name={otpSent ? "check" : "mail"} size={20} color="#283618" style={{ marginRight: 8 }} />
+              activeOpacity={0.8}>
+              <MaterialIcons
+                name={otpSent ? 'check' : 'mail'}
+                size={20}
+                color="#283618"
+                style={{ marginRight: 8 }}
+              />
               <Text style={styles.primaryButtonText}>{otpSent ? 'Verify OTP' : 'Send OTP'}</Text>
             </TouchableOpacity>
           )}
@@ -121,7 +139,7 @@ export default function LoginScreen() {
 
         {!otpSent && (
           <View style={styles.footerContainer}>
-            <Text style={styles.footerText}>Don't have an account? </Text>
+            <Text style={styles.footerText}>Don&apos;t have an account? </Text>
             <Link href="/(auth)/signup" asChild>
               <TouchableOpacity>
                 <Text style={styles.footerLink}>Sign Up</Text>

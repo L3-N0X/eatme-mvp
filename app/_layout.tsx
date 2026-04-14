@@ -24,6 +24,7 @@ export default function RootLayout() {
             <Stack.Screen name="settings" options={{ title: 'Settings' }} />
             <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
             <Stack.Screen name="scanner" options={{ presentation: 'modal', title: 'Scan Grocery', headerShown: false }} />
+            <Stack.Screen name="scanned-items" options={{ presentation: 'modal', title: 'Scanned Items', headerShown: false }} />
           </Stack>
           <StatusBar style="auto" />
         </ThemeProvider>

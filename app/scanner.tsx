@@ -4,11 +4,13 @@ import { CameraView, useCameraPermissions } from 'expo-camera';
 import { StatusBar } from 'expo-status-bar';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { router } from 'expo-router';
+import * as Haptics from 'expo-haptics';
 
 export default function ScannerScreen() {
   const [facing, setFacing] = useState<'front' | 'back'>('front');
   const [permission, requestPermission] = useCameraPermissions();
   const [scannedData, setScannedData] = useState<string | null>(null);
+  const [scannedBarcodes, setScannedBarcodes] = useState<string[]>([]);
   const lastScannedTime = useRef<number>(0);
 
   if (!permission) {
@@ -40,7 +42,9 @@ export default function ScannerScreen() {
     if (now - lastScannedTime.current > 1500) {
       lastScannedTime.current = now;
       setScannedData(data);
+      setScannedBarcodes((prev) => [...prev, data]);
       console.log('Scanned barcode:', data);
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     }
   };
 
@@ -79,12 +83,28 @@ export default function ScannerScreen() {
         <View style={styles.resultCard}>
           <MaterialIcons name="qr-code" size={24} color="#6c584c" />
           <View style={styles.resultTextContainer}>
-            <Text style={styles.resultLabel}>Last Scanned Code</Text>
+            <Text style={styles.resultLabel}>
+              {scannedBarcodes.length > 0 ? `Scanned ${scannedBarcodes.length} item(s)` : 'Last Scanned Code'}
+            </Text>
             <Text style={styles.resultValue}>
               {scannedData ? scannedData : 'Waiting for barcode...'}
             </Text>
           </View>
         </View>
+        
+        <TouchableOpacity 
+          style={styles.finishButton} 
+          onPress={() => {
+            if (scannedBarcodes.length > 0) {
+              router.push({ pathname: '/scanned-items', params: { barcodes: JSON.stringify(scannedBarcodes) } });
+            } else {
+              router.back();
+            }
+          }} 
+          activeOpacity={0.8}
+        >
+          <Text style={styles.finishButtonText}>Finish Scanning</Text>
+        </TouchableOpacity>
       </View>
     </View>
   );
@@ -189,5 +209,17 @@ const styles = StyleSheet.create({
     color: '#283618',
     fontWeight: 'bold',
     marginTop: 4,
+  },
+  finishButton: {
+    backgroundColor: '#283618',
+    paddingVertical: 16,
+    borderRadius: 20,
+    alignItems: 'center',
+    marginTop: 16,
+  },
+  finishButtonText: {
+    color: '#f0ead2',
+    fontSize: 16,
+    fontWeight: 'bold',
   },
 });

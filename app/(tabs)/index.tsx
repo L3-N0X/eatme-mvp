@@ -1,11 +1,11 @@
-import { HelloWave } from "@/components/hello-wave";
-import { ThemedText } from "@/components/themed-text";
-import { ThemedView } from "@/components/themed-view";
-import { useAuth } from "@/contexts/AuthContext";
-import MaterialIcons from "@expo/vector-icons/MaterialIcons";
-import { Link } from "expo-router";
-import { Platform, StyleSheet, Text, TouchableOpacity, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { HelloWave } from '@/components/hello-wave';
+import { ThemedText } from '@/components/themed-text';
+import { ThemedView } from '@/components/themed-view';
+import { useAuth } from '@/contexts/AuthContext';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import { Link } from 'expo-router';
+import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function HomeScreen() {
   const { user } = useAuth();
@@ -24,7 +24,7 @@ export default function HomeScreen() {
       <View style={styles.content}>
         <ThemedView style={styles.titleContainer}>
           <ThemedText type="title" style={styles.welcomeText}>
-            Hallo, {user?.user_metadata?.full_name || "User"}!
+            Hallo, {user?.user_metadata?.full_name || 'User'}!
           </ThemedText>
           <HelloWave />
         </ThemedView>
@@ -50,21 +50,21 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#f0ead2",
+    backgroundColor: '#f0ead2',
   },
   appBar: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     paddingHorizontal: 24,
     paddingTop: 16,
     paddingBottom: 8,
   },
   appName: {
     fontSize: 32,
-    fontWeight: "bold",
-    fontFamily: Platform.OS === "ios" ? "Georgia" : "serif",
-    color: "#283618",
+    fontWeight: 'bold',
+    fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif',
+    color: '#283618',
     letterSpacing: -1,
   },
   menuButton: {
@@ -77,34 +77,34 @@ const styles = StyleSheet.create({
   },
   titleContainer: {
     marginBottom: 32,
-    backgroundColor: "transparent",
-    flexDirection: "row",
-    alignItems: "center",
+    backgroundColor: 'transparent',
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 8,
   },
   welcomeText: {
     fontSize: 26,
-    color: "#283618",
-    fontFamily: Platform.OS === "ios" ? "Georgia" : "serif",
+    color: '#283618',
+    fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif',
   },
   cardContainer: {
-    backgroundColor: "#283618",
+    backgroundColor: '#283618',
     padding: 20,
     borderRadius: 24,
     gap: 8,
     marginBottom: 16,
   },
   cardHeader: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 8,
   },
   cardTitle: {
-    color: "#f0ead2",
-    fontFamily: Platform.OS === "ios" ? "Georgia" : "serif",
+    color: '#f0ead2',
+    fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif',
   },
   cardText: {
-    color: "#dde5b6",
+    color: '#dde5b6',
     lineHeight: 22,
   },
 });
