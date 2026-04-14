@@ -1,7 +1,7 @@
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/utils/supabase';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
-import DateTimePicker from '@react-native-community/datetimepicker';
+import { ThemedDatePicker } from '@/components/ui/DatePicker';
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -344,13 +344,11 @@ export default function ScannedItemsScreen() {
                   </TouchableOpacity>
 
                   {showDatePicker && (
-                    <DateTimePicker
+                    <ThemedDatePicker
                       value={editDate}
-                      mode="date"
-                      display="default"
-                      onChange={(event, date) => {
+                      onChange={(date) => {
                         setShowDatePicker(false);
-                        if (date) setEditDate(date);
+                        setEditDate(date);
                       }}
                     />
                   )}

@@ -1,7 +1,7 @@
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/utils/supabase';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
-import DateTimePicker from '@react-native-community/datetimepicker';
+import { ThemedDatePicker } from '@/components/ui/DatePicker';
 import { useFocusEffect } from '@react-navigation/native';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -352,13 +352,11 @@ export default function GroceriesScreen() {
                   </TouchableOpacity>
 
                   {showDatePicker && (
-                    <DateTimePicker
+                    <ThemedDatePicker
                       value={bestBeforeDate}
-                      mode="date"
-                      display="default"
-                      onChange={(event, date) => {
+                      onChange={(date) => {
                         setShowDatePicker(false);
-                        if (date) setBestBeforeDate(date);
+                        setBestBeforeDate(date);
                       }}
                     />
                   )}

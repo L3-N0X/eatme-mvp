@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, StyleSheet, View, TextInput, Text, ActivityIndicator, TouchableOpacity, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import { Alert, StyleSheet, View, TextInput, Text, ActivityIndicator, TouchableOpacity, KeyboardAvoidingView, Platform, ScrollView, Modal } from 'react-native';
 import { supabase } from '@/utils/supabase';
 import { router, Stack, Link } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -11,6 +11,7 @@ export default function SignupScreen() {
   const [code, setCode] = useState('');
   const [loading, setLoading] = useState(false);
   const [otpSent, setOtpSent] = useState(false);
+  const [successModalVisible, setSuccessModalVisible] = useState(false);
 
   async function sendOTP() {
     if (!name.trim()) {
@@ -34,7 +35,7 @@ export default function SignupScreen() {
       Alert.alert('Error', error.message);
       setLoading(false);
     } else {
-      Alert.alert('Success', 'Please check your inbox for the OTP!');
+      setSuccessModalVisible(true);
       setOtpSent(true);
       setLoading(false);
     }
@@ -76,7 +77,7 @@ export default function SignupScreen() {
         <View style={styles.headerContainer}>
           <Text style={styles.titleText}>{otpSent ? 'Enter Code' : 'Sign Up'}</Text>
           <Text style={styles.subtitleText}>
-            {otpSent ? 'Check your email for the 6-digit code.' : 'Create an account to get started.'}
+            {otpSent ? 'Check your email for the 8-digit code.' : 'Create an account to get started.'}
           </Text>
         </View>
 
@@ -115,7 +116,7 @@ export default function SignupScreen() {
                 style={styles.input}
                 onChangeText={(text) => setCode(text)}
                 value={code}
-                placeholder="123456"
+                placeholder="12345678"
                 placeholderTextColor="#a98467"
                 autoCapitalize={'none'}
                 keyboardType="number-pad"
@@ -148,6 +149,25 @@ export default function SignupScreen() {
           </View>
         )}
       </ScrollView>
+
+      <Modal
+        animationType="fade"
+        transparent={true}
+        visible={successModalVisible}
+        onRequestClose={() => setSuccessModalVisible(false)}>
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            <MaterialIcons name="check-circle-outline" size={48} color="#283618" style={{ marginBottom: 16 }} />
+            <Text style={styles.modalTitle}>Success</Text>
+            <Text style={styles.modalMessage}>Please check your inbox for the OTP!</Text>
+            <TouchableOpacity
+              style={styles.modalButton}
+              onPress={() => setSuccessModalVisible(false)}>
+              <Text style={styles.modalButtonText}>Okay</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </KeyboardAvoidingView>
   );
 }
@@ -250,5 +270,45 @@ const styles = StyleSheet.create({
     color: '#283618',
     fontSize: 15,
     fontWeight: '700',
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(40, 54, 24, 0.4)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 24,
+  },
+  modalContent: {
+    backgroundColor: '#f0ead2',
+    borderRadius: 24,
+    padding: 32,
+    width: '100%',
+    alignItems: 'center',
+  },
+  modalTitle: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif',
+    color: '#283618',
+    marginBottom: 8,
+  },
+  modalMessage: {
+    fontSize: 16,
+    color: '#606c38',
+    textAlign: 'center',
+    marginBottom: 24,
+  },
+  modalButton: {
+    backgroundColor: '#283618',
+    paddingVertical: 14,
+    paddingHorizontal: 32,
+    borderRadius: 100,
+    width: '100%',
+    alignItems: 'center',
+  },
+  modalButtonText: {
+    color: '#f0ead2',
+    fontSize: 16,
+    fontWeight: 'bold',
   },
 });

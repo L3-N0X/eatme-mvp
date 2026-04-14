@@ -1,7 +1,8 @@
-import { AppState } from 'react-native';
 import 'react-native-url-polyfill/auto';
+//
 import { createClient } from '@supabase/supabase-js';
 import * as SQLite from 'expo-sqlite';
+import { AppState } from 'react-native';
 
 // Open a database synchronously
 const db = SQLite.openDatabaseSync('supabase-auth.db');
@@ -29,11 +30,7 @@ const ExpoSQLiteStorage = {
   },
   setItem: (key: string, value: string): void => {
     try {
-      db.runSync(
-        'INSERT OR REPLACE INTO session_store (key, value) VALUES (?, ?)',
-        key,
-        value
-      );
+      db.runSync('INSERT OR REPLACE INTO session_store (key, value) VALUES (?, ?)', key, value);
     } catch (e) {
       console.error('Error writing session to sqlite:', e);
     }
@@ -59,7 +56,7 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   },
 });
 
-AppState.addEventListener('change', (state) => {
+AppState.addEventListener('change', state => {
   if (state === 'active') {
     supabase.auth.startAutoRefresh();
   } else {
